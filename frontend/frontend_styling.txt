@@ -1,0 +1,23 @@
+
+# Frontend - Styling Rules
+*Rules for styling React applications*
+
+---
+
+## 1. CSS Methodology
+- Tailwind CSS (recommended) or CSS Modules.
+
+---
+
+## 2. Tailwind CSS
+- Configuration: Customize tailwind.config.js.
+- Responsive Design: Use responsive prefixes.
+- Dark Mode: Enable in tailwind.config.js.
+
+---
+
+## 3. Best Practices
+- Consistent naming (BEM).
+- Avoid !important.
+- Mobile-first design.
+- Accessibility: Color contrast, focus states.

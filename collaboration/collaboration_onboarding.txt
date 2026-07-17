@@ -1,0 +1,29 @@
+
+# Collaboration - Onboarding Rules
+*Rules for onboarding new developers or agents*
+
+---
+
+## 1. New Developers
+- Setup Guide: Provide a README.md with setup instructions.
+- Mentorship: Assign a mentor for the first week.
+- First PR: Require a small PR to get familiar with the workflow.
+
+---
+
+## 2. Documentation
+- Project Docs: Ensure all documentation is up to date.
+- Architecture: Explain the high-level architecture.
+
+---
+
+## 3. Tools and Environment
+- Development Environment: Provide a script or guide for setting up the local environment.
+- IDE Configuration: Share IDE settings.
+
+---
+
+## 4. Code Standards
+- Style Guide: Share the project’s style guide.
+- Linting: Explain how to run linters.
+- Testing: Show how to run tests.

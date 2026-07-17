@@ -1,0 +1,24 @@
+
+# Testing - LangChain Agents Rules
+*Rules for testing LangChain agents and tools*
+
+---
+
+## 1. Unit Tests
+- pytest + langchain.testing.
+- Test agent tools and chains in isolation.
+
+---
+
+## 2. Integration Tests
+- Test full agent workflows with mock data.
+
+---
+
+## 3. Mocking LLM Responses
+- langchain.testing.mock_llm.
+
+---
+
+## 4. Test Coverage
+- Target: 80%+ coverage for agent logic.

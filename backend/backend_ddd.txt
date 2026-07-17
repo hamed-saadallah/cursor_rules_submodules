@@ -1,0 +1,38 @@
+
+# Backend - Domain-Driven Design (DDD) Rules
+*Rules for implementing DDD in Python/FastAPI*
+
+---
+
+## 1. Core Concepts
+- Entities: Objects with identity (e.g., User, Order).
+- Value Objects: Immutable objects without identity (e.g., Email, Address).
+- Aggregates: Group entities that must be consistent.
+- Repositories: Interfaces for persistence.
+- Domain Services: For complex logic.
+- Use Cases: Orchestrate domain logic.
+
+---
+
+## 2. Project Structure
+```
+backend/
+├── src/
+│   ├── domain/
+│   │   ├── user/
+│   │   │   ├── entities/
+│   │   │   └── repositories/
+│   ├── application/
+│   │   ├── user/
+│   │   │   ├── use_cases/
+│   └── infrastructure/
+│       ├── api/
+│       └── persistence/
+```
+
+---
+
+## 3. Best Practices
+- Separation of Concerns: Keep domain logic separate from infrastructure.
+- Dependency Injection: Inject dependencies into use cases.
+- Immutability: Prefer immutable objects.

@@ -1,0 +1,36 @@
+
+# Backend - FastAPI Rules
+*Rules for FastAPI development*
+
+---
+
+## 1. API Design
+- Use RESTful principles: nouns for endpoints (e.g., /users, /orders).
+- Versioning: Prefix API routes with /v1/.
+- HTTP Methods: Use correct HTTP methods (GET, POST, PUT, DELETE).
+
+---
+
+## 2. Response Format
+- Success: {"data": {...}, "meta": {...}}
+- Error: {"error": {"code": "not_found", "message": "User not found"}}
+
+---
+
+## 3. Swagger/OpenAPI
+- Auto-Generation: FastAPI auto-generates OpenAPI docs at /docs and /redoc.
+- Tags: Group endpoints by domain (e.g., Users, Orders).
+- Descriptions: Add descriptions for endpoints, parameters, and responses.
+
+---
+
+## 4. Error Handling
+- HTTP Exceptions: Use FastAPI’s HTTPException for API errors.
+- Custom Exceptions: Define domain-specific exceptions.
+
+---
+
+## 5. Middleware
+- CORS: Restrict origins to trusted domains.
+- Security Headers: Set security headers.
+- Rate Limiting: Use Redis to track request counts per IP/user.

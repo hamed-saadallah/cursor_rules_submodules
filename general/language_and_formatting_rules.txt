@@ -1,0 +1,79 @@
+
+# Language & Formatting Rules
+*Cross-cutting rules for all projects*
+
+---
+
+## 1. Language
+- **Primary Language**: Use **British English** for all code, comments, documentation, and commit messages.
+  - Example: Use `colour` instead of `color`, `organise` instead of `organize`.
+- **Consistency**: Stick to one language variant (British English) across the entire project.
+
+---
+
+## 2. Code Formatting
+### 2.1. Python
+- **PEP 8 Compliance**: Follow PEP 8 strictly.
+  - Use tools like `ruff`, `flake8`, or `black` for linting and formatting.
+  - Example configuration for `ruff`:
+    ```
+    # pyproject.toml
+    [tool.ruff]
+    line-length = 88
+    select = ["E", "F", "W", "I", "B", "C4", "UP"]
+    ignore = ["E501"]
+    ```
+- **Indentation**: Use **4 spaces** (no tabs).
+- **Quotes**: Use **double quotes** (").
+- **Line Length**: Maximum **88 characters** per line.
+- **Trailing Commas**: Use trailing commas for multi-line lists, tuples, and dictionaries.
+- **Imports**: Group imports in the following order, separated by a blank line:
+  1. Standard library imports.
+  2. Third-party library imports.
+  3. Local application/library imports.
+
+### 2.2. TypeScript/React
+- **Prettier**: Use Prettier for code formatting.
+  ```json
+  {
+    "semi": true,
+    "singleQuote": false,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "printWidth": 80,
+    "arrowParens": "always"
+  }
+  ```
+- **ESLint**: Use ESLint with the Airbnb config for linting.
+- **Indentation**: Use **2 spaces** (no tabs).
+- **Quotes**: Use **double quotes** (") for strings.
+- **Semicolons**: Use semicolons at the end of statements.
+
+### 2.3. Markdown
+- **Headers**: Use ATX-style headers (e.g., `# Header`, `## Subheader`).
+- **Lists**: Use `-` for unordered lists and `1.` for ordered lists.
+- **Code Blocks**: Use fenced code blocks with language specification.
+- **Links**: Use descriptive link text.
+
+---
+
+## 3. Editor Configuration
+- **VS Code Settings**: Add the following to your `.vscode/settings.json`:
+  ```json
+  {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "python.formatting.provider": "black",
+    "[python]": {
+      "editor.formatOnSave": true,
+      "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+      }
+    },
+    "[typescript]": {
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
+  }
+  ```
+- **Pre-commit Hooks**: Use `pre-commit` to enforce formatting and linting.

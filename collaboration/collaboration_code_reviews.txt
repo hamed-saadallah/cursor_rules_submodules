@@ -1,0 +1,36 @@
+
+# Collaboration - Code Reviews Rules
+*Rules for conducting code reviews*
+
+---
+
+## 1. General Guidelines
+- Purpose: Ensure code quality, consistency, and correctness.
+- Tone: Be constructive and respectful.
+
+---
+
+## 2. Review Process
+- PR Size: Keep PRs small (under 400 lines of code).
+- Description: Include a clear description of the changes.
+- Testing: Ensure all tests pass.
+
+---
+
+## 3. Review Checklist
+- Correctness: Does the code work as intended?
+- Readability: Is the code clear and maintainable?
+- Performance: Are there any performance bottlenecks?
+- Security: Are there any security vulnerabilities?
+- Testing: Are there tests for the new code?
+
+---
+
+## 4. Approval
+- Minimum Approvals: 1 for dev, 2 for main.
+
+---
+
+## 5. Tools
+- GitHub PR Templates.
+- Code Review Tools: GitHub’s review features.

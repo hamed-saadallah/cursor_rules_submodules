@@ -1,0 +1,52 @@
+
+# Frontend - React Best Practices
+*Rules for React development*
+
+---
+
+## 1. Code Style
+- TypeScript: Use strict mode.
+- Functional Components: Use functional components with hooks.
+- State Management: useState, Zustand, React Query.
+- Styling: Tailwind CSS or CSS Modules.
+
+---
+
+## 2. Project Structure
+```
+frontend/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── hooks/
+│   ├── services/
+│   ├── stores/
+│   ├── types/
+│   ├── utils/
+│   ├── styles/
+│   ├── App.tsx
+│   └── routes.tsx
+```
+
+---
+
+## 3. API Calls
+- Use axios with interceptors for auth/errors.
+- Centralize API clients in services/api.ts.
+
+---
+
+## 4. Forms
+- Use react-hook-form + zod for validation.
+
+---
+
+## 5. Routing
+- Use React Router v6.
+
+---
+
+## 6. Environment Variables
+- Prefix with VITE_.
+- Never commit .env.

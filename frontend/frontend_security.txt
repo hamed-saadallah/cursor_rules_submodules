@@ -1,0 +1,41 @@
+
+# Frontend - Security Rules
+*Security best practices for React applications*
+
+---
+
+## 1. Authentication
+- Token Storage: httpOnly cookies (preferred) or localStorage.
+
+---
+
+## 2. Input Validation
+- Client-Side: zod or yup.
+- Server-Side: Always validate on the server.
+
+---
+
+## 3. Sanitization
+- HTML/JS: DOMPurify.
+- URL: URL API or is-url.
+
+---
+
+## 4. XSS
+- Use React’s built-in escaping.
+
+---
+
+## 5. CSRF
+- Use CSRF tokens for state-changing requests.
+
+---
+
+## 6. Secure Cookies
+- HttpOnly, Secure, SameSite.
+
+---
+
+## 7. Environment Variables
+- Prefix with VITE_.
+- Never commit .env.

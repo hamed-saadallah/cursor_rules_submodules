@@ -1,0 +1,33 @@
+
+# Frontend - Project Structure Rules
+*Rules for organizing React projects*
+
+---
+
+## 1. Directory Structure
+```
+frontend/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── common/
+│   │   ├── layout/
+│   │   └── [domain]/
+│   ├── pages/
+│   ├── hooks/
+│   ├── services/
+│   ├── stores/
+│   ├── types/
+│   ├── utils/
+│   ├── styles/
+│   ├── App.tsx
+│   └── routes.tsx
+```
+
+---
+
+## 2. Naming Conventions
+- Components: PascalCase.
+- Hooks: use prefix.
+- Utils: camelCase.
+- Types: PascalCase.

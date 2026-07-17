@@ -1,0 +1,230 @@
+
+# Security Rules
+*Cross-cutting security best practices for all projects*
+
+---
+
+## 1. General Security Principles
+### 1.1. Least Privilege
+- Grant minimum permissions necessary for users, services, and agents.
+
+### 1.2. Defense in Depth
+- Use multiple layers of security (e.g., authentication + rate limiting + input validation).
+
+### 1.3. Fail Securely
+- Default to denying access if a security check fails.
+
+### 1.4. Keep Dependencies Updated
+- Regularly update all dependencies (backend, frontend, infrastructure).
+- Use tools like:
+  - Backend: `pip-audit`, `safety check`.
+  - Frontend: `npm audit`, `yarn audit`.
+  - Docker: `docker scan`.
+
+### 1.5. Secrets Management
+- Never hardcode secrets in code, config files, or environment variables in repos.
+- Use environment variables (.env for local, Railway/Cloud secrets for prod).
+- Rotate secrets regularly.
+- Tools:
+  - Local: `.env` files (add to `.gitignore`).
+  - Production: Railway Environment Variables, AWS Secrets Manager, or HashiCorp Vault.
+
+---
+
+## 2. Backend Security
+### 2.1. Authentication
+- **JWT (JSON Web Tokens)**:
+  - Use short-lived access tokens (e.g., 15-30 minutes).
+  - Use long-lived refresh tokens (e.g., 7-30 days) stored in httpOnly cookies.
+  - Signing Algorithm: Use HS256 (symmetric) or RS256 (asymmetric).
+  - Claims: Include standard claims (iss, sub, aud, exp, iat) and custom claims (e.g., user_id, roles).
+
+- **OAuth2**: Use OAuth2 for third-party integrations.
+- **Multi-Factor Authentication (MFA)**: Enforce MFA for sensitive actions.
+
+### 2.2. Authorization
+- **Role-Based Access Control (RBAC)**: Define roles (e.g., admin, user, guest) and permissions (e.g., read:user, write:order).
+- **Permission Checks**: Use decorators or dependency injection to check permissions.
+
+### 2.3. Input Validation
+- **Backend Validation**: Use Pydantic for request/response validation in FastAPI.
+- **Sanitization**: Strip whitespace from strings. Escape HTML/JS in user-generated content (use bleach or markupsafe).
+
+### 2.4. Output Encoding
+- **API Responses**: Use JSON for API responses (FastAPI does this by default).
+- **Headers**: Set Content-Security-Policy (CSP) headers to mitigate XSS.
+
+### 2.5. Rate Limiting
+- **Purpose**: Prevent abuse (e.g., brute force attacks, DDoS).
+- **Implementation**: Use Redis to track request counts per IP/user.
+- **Rules**:
+  - Public Endpoints: 60 requests/minute/IP.
+  - Authenticated Endpoints: 1000 requests/minute/user.
+  - Sensitive Endpoints (e.g., login): 5 requests/minute/IP.
+
+### 2.6. CORS (Cross-Origin Resource Sharing)
+- **Restrict Origins**: Only allow trusted domains.
+- **Avoid Wildcards**: Do not use allow_origins=["*"] in production.
+
+### 2.7. HTTPS
+- **Enforce HTTPS**: Use Railway’s built-in TLS for production.
+
+### 2.8. Security Headers
+- **Recommended Headers**:
+  | Header | Value | Purpose |
+  |--------|-------|---------|
+  | Strict-Transport-Security | max-age=63072000; includeSubDomains; preload | Enforce HTTPS. |
+  | X-Content-Type-Options | nosniff | Prevent MIME sniffing. |
+  | X-Frame-Options | DENY | Prevent clickjacking. |
+  | X-XSS-Protection | 1; mode=block | Enable XSS protection. |
+  | Content-Security-Policy | default-src 'self' | Mitigate XSS. |
+
+### 2.9. Logging
+- **Sensitive Data**: Never log passwords, tokens, PII, or other sensitive data.
+- **Structured Logging**: Use JSON format for logs.
+
+### 2.10. Error Handling
+- **Generic Errors**: Avoid exposing internal errors to users (e.g., stack traces).
+- **Custom Exceptions**: Define domain-specific exceptions.
+
+---
+
+## 3. Frontend Security
+### 3.1. Authentication
+- **Token Storage**:
+  - Preferred: Store JWT in httpOnly cookies.
+  - Alternative: Store in localStorage (less secure, vulnerable to XSS).
+
+### 3.2. Input Validation
+- **Client-Side Validation**: Use Zod or Yup for schema validation.
+- **Server-Side Validation**: Always validate on the server.
+
+### 3.3. Sanitization
+- **HTML/JS Sanitization**: Use DOMPurify to sanitize user-generated content.
+- **URL Sanitization**: Use the URL API or libraries like is-url to validate URLs.
+
+### 3.4. Cross-Site Scripting (XSS)
+- **Prevention**: Use React’s built-in escaping (avoid dangerouslySetInnerHTML unless necessary).
+
+### 3.5. Cross-Site Request Forgery (CSRF)
+- **Prevention**: Use CSRF tokens for state-changing requests.
+
+### 3.6. Secure Cookies
+- **Attributes**:
+  | Attribute | Value | Purpose |
+  |-----------|-------|---------|
+  | HttpOnly | true | Prevent JavaScript access. |
+  | Secure | true | Only send over HTTPS. |
+  | SameSite | Lax or Strict | Prevent CSRF. |
+
+### 3.7. Environment Variables
+- **Prefix**: Use VITE_ for Vite projects.
+- **Never Commit .env**: Add .env to .gitignore.
+
+---
+
+## 4. Database Security
+### 4.1. PostgreSQL
+- **Roles and Permissions**: Create separate roles for each service.
+- **Connection Pooling**: Use connection pooling (SQLAlchemy’s pool_size).
+- **SSL**: Enforce SSL for database connections.
+
+### 4.2. Redis
+- **Authentication**: Set a password for Redis.
+- **Network Security**: Bind Redis to localhost or a private network.
+- **Key Naming**: Avoid storing sensitive data in Redis.
+- **TTL**: Always set TTL for keys to avoid memory leaks.
+
+---
+
+## 5. Infrastructure Security
+### 5.1. Railway
+- **Environment Variables**: Store all secrets in Railway’s Variables tab.
+- **Service Isolation**: Deploy each service separately.
+- **Firewall**: Restrict inbound traffic to necessary ports.
+- **Backups**: Enable automated backups for PostgreSQL.
+- **Monitoring**: Set up alerts for high error rates or unusual traffic.
+
+### 5.2. Docker
+- **Non-Root User**: Run containers as a non-root user.
+- **Minimal Base Images**: Use slim or alpine base images.
+- **Multi-Stage Builds**: Reduce image size by discarding build dependencies.
+- **Scan for Vulnerabilities**: Use docker scan or Trivy.
+
+### 5.3. Network Security
+- **Private Networking**: Use Railway’s private networking for internal service communication.
+- **VPN/Zero Trust**: Use a VPN or Zero Trust network for additional security.
+
+---
+
+## 6. Third-Party Services
+### 6.1. API Keys
+- **Storage**: Store API keys in environment variables.
+- **Rotation**: Rotate API keys regularly.
+- **Restrictions**: Restrict API keys to specific IPs or domains.
+
+### 6.2. Webhooks
+- **Validation**: Verify webhook signatures.
+- **IP Whitelisting**: Restrict webhook endpoints to known IPs.
+
+---
+
+## 7. Incident Response
+### 7.1. Security Breach
+- **Steps**:
+  1. Contain: Isolate affected systems.
+  2. Assess: Determine the scope and impact.
+  3. Eradicate: Remove the threat.
+  4. Recover: Restore systems from backups.
+  5. Review: Conduct a post-mortem.
+
+### 7.2. Post-Mortem
+- **Template**:
+  ```
+  # Post-Mortem: [Incident Name]
+
+  ## Timeline
+  - 2026-07-17 14:00 UTC: Incident detected.
+  - 2026-07-17 14:15 UTC: Root cause identified.
+
+  ## Root Cause
+  - Misconfiguration in Redis maxmemory-policy.
+
+  ## Impact
+  - Duration: 1 hour.
+  - Affected Users: 100%.
+
+  ## Actions Taken
+  - [x] Restarted Redis service.
+  - [x] Updated maxmemory-policy.
+
+  ## Preventive Measures
+  - [ ] Add automated alerts for Redis memory usage.
+  ```
+
+---
+
+## 8. Compliance
+### 8.1. GDPR
+- **Data Minimization**: Collect only necessary user data.
+- **User Consent**: Obtain explicit consent for data collection.
+- **Right to Erasure**: Implement a way for users to delete their data.
+- **Breach Notification**: Notify users within 72 hours of a data breach.
+
+### 8.2. PCI DSS
+- **Scope**: Applies if you handle credit card data.
+- **Requirements**: Never store full credit card numbers. Use tokenization for payment data.
+
+---
+
+## 9. Tools
+| Tool | Purpose | Link |
+|------|---------|------|
+| bandit | Python security linter | [GitHub](https://github.com/PyCQA/bandit) |
+| safety | Check Python dependencies | [GitHub](https://github.com/pyupio/safety) |
+| npm audit | Check Node.js dependencies | [Docs](https://docs.npmjs.com/cli/v8/commands/npm-audit) |
+| trivy | Container vulnerability scanner | [GitHub](https://github.com/aquasecurity/trivy) |
+| OWASP ZAP | Automated security testing | [Website](https://www.zaproxy.org/) |
+| Sentry | Error tracking | [Website](https://sentry.io/) |
+| DOMPurify | HTML sanitizer | [GitHub](https://github.com/cure53/DOMPurify) |
+| bleach | Python HTML sanitizer | [GitHub](https://github.com/mozilla/bleach) |

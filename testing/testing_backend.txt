@@ -1,0 +1,31 @@
+
+# Testing - Backend Rules
+*Rules for testing backend services*
+
+---
+
+## 1. Unit Tests
+- pytest + pytest-mock.
+- Test domain logic in isolation.
+
+---
+
+## 2. Integration Tests
+- FastAPI’s TestClient.
+- Test API routes and external service integrations.
+
+---
+
+## 3. E2E Tests
+- Test full workflows.
+
+---
+
+## 4. Mocking
+- pytest-mock or unittest.mock for external services.
+
+---
+
+## 5. Test Coverage
+- Target: 80%+ coverage.
+- Tools: pytest-cov.

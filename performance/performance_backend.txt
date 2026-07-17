@@ -1,0 +1,31 @@
+
+# Performance - Backend Rules
+*Rules for optimizing backend performance*
+
+---
+
+## 1. Database Optimization
+- Indexes: Add indexes for foreign keys and frequently queried columns.
+- Avoid N+1 Queries: Use joinedload in SQLAlchemy.
+- Connection Pooling: Use SQLAlchemy’s pool_size.
+
+---
+
+## 2. Caching
+- Redis: Cache frequent queries.
+- Cache Invalidation: Invalidate cache on data updates.
+
+---
+
+## 3. Async/Await
+- Use async/await for I/O-bound operations.
+
+---
+
+## 4. Compression
+- Enable GZIP compression for API responses.
+
+---
+
+## 5. Load Testing
+- Tools: locust or k6.

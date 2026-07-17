@@ -1,0 +1,115 @@
+
+# Backend - Python Best Practices
+*Rules for Python development in FastAPI projects*
+
+---
+
+## 1. Code Style
+- **Type Hints**: Mandatory for all functions, classes, and variables.
+- **Async/Await**: Use for all I/O-bound operations (DB, Redis, HTTP calls).
+- **Dependency Injection**: Use FastAPI’s `Depends` for reusable dependencies (e.g., DB sessions).
+- **Error Handling**: Use HTTP exceptions (`HTTPException`) with clear messages.
+- **Logging**: Structured logging (JSON) with `logging` module.
+
+---
+
+## 2. Project Structure (DDD)
+```
+backend/
+├── src/
+│   ├── domain/
+│   │   ├── [domain_name]/
+│   │   │   ├── entities/
+│   │   │   ├── value_objects/
+│   │   │   ├── repositories/
+│   │   │   ├── services/
+│   │   │   └── exceptions/
+│   │   └── shared/
+│   ├── application/
+│   │   ├── [domain_name]/
+│   │   │   ├── use_cases/
+│   │   │   ├── dto/
+│   │   │   └── ports/
+│   ├── infrastructure/
+│   │   ├── api/
+│   │   │   ├── dependencies/
+│   │   │   ├── routers/
+│   │   │   └── main.py
+│   │   ├── persistence/
+│   │   │   ├── sqlalchemy/
+│   │   │   └── migrations/
+│   │   ├── redis/
+│   │   │   ├── cache/
+│   │   │   └── session/
+│   │   ├── langchain/
+│   │   │   ├── agents/
+│   │   │   ├── chains/
+│   │   │   ├── prompts/
+│   │   │   └── tools/
+│   │   └── external/
+│   └── config/
+│       ├── settings.py
+│       └── logging.py
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+├── scripts/
+├── Dockerfile
+├── pyproject.toml
+└── README.md
+```
+
+---
+
+## 3. Domain-Driven Design (DDD)
+- **Entities**: Represent core business objects with identity (e.g., User, Order).
+- **Value Objects**: Immutable objects without identity (e.g., Email, Address).
+- **Repositories**: Interfaces for persistence.
+- **Use Cases**: Orchestrate domain logic.
+- **Domain Services**: For complex logic that doesn’t fit in entities.
+
+---
+
+## 4. FastAPI & API Design
+- **RESTful Principles**: Use nouns for endpoints (e.g., /users, /orders).
+- **Versioning**: Prefix API routes with /v1/.
+- **Pagination**: Use limit and offset for lists.
+- **Response Format**: Success: {"data": {...}, "meta": {...}}, Error: {"error": {"code": "not_found", "message": "User not found"}}
+
+---
+
+## 5. Database (PostgreSQL)
+- **ORM**: SQLAlchemy (with Alembic for migrations).
+- **Schema Design Rules**: Snake_case for tables/columns, indexes for foreign keys and frequently queried columns.
+- **Migrations (Alembic)**: Always use `alembic revision --autogenerate -m "description"`.
+
+---
+
+## 6. Redis
+- **Purpose**: Caching, session management, rate limiting, temporary data.
+- **Key Naming**: Use colon-separated namespaces (e.g., user:123:profile).
+- **TTL**: Always set TTL for cached data.
+
+---
+
+## 7. LangChain Agents
+- **Agent Design Patterns**: Single Responsibility, Tool Usage, Memory, Prompt Templates.
+- **Error Handling**: Wrap LLM calls in try-catch blocks.
+- **Logging**: Log agent inputs/outputs for debugging.
+
+---
+
+## 8. Security
+- **Authentication**: JWT for stateless auth.
+- **Authorization**: RBAC (Role-Based Access Control).
+- **Input Validation**: Pydantic for request/response validation.
+- **Secrets Management**: Environment variables (never hardcode secrets).
+
+---
+
+## 9. Deployment (Railway)
+- **Environment Variables**: Store all secrets in Railway’s Variables tab.
+- **Docker**: Multi-stage builds.
+- **Services**: Deploy FastAPI, PostgreSQL, and Redis as separate Railway services.
+- **Scaling**: Enable auto-scaling for FastAPI.

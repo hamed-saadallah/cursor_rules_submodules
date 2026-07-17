@@ -1,0 +1,98 @@
+
+# Documentation Rules
+*How to document code, architecture, and processes*
+
+---
+
+## 1. Code Documentation
+### 1.1. Python
+- **Docstrings**: Use Google-style docstrings for all public modules, classes, and functions.
+- **Type Hints**: Always use type hints in conjunction with docstrings.
+
+### 1.2. TypeScript/React
+- **JSDoc**: Use JSDoc for functions, classes, and complex types.
+- **Prop Types**: Document React component props with TypeScript interfaces or `PropTypes`.
+
+### 1.3. Markdown
+- **Files**: Use `.md` files for documentation (e.g., `README.md`, `CONTRIBUTING.md`).
+- **Formatting**: Use headers, lists, code blocks, and tables for clarity.
+
+---
+
+## 2. Project Documentation
+### 2.1. README.md
+- **Required Sections**:
+  1. Title and description.
+  2. Badges (CI status, license, etc.).
+  3. Table of Contents.
+  4. Installation steps.
+  5. Usage instructions.
+  6. Configuration (environment variables, settings).
+  7. Project structure overview.
+  8. Contributing guidelines.
+  9. License information.
+
+### 2.2. ARCHITECTURE.md
+- **Purpose**: Explain the high-level architecture of the project.
+- **Required Sections**:
+  1. System Overview (diagram + description).
+  2. Components: Describe each major component.
+  3. Data Flow: How data moves through the system.
+  4. Key Decisions: Justify major architectural choices.
+
+### 2.3. CHANGELOG.md
+- **Format**: Follow Keep a Changelog format.
+
+### 2.4. CONTRIBUTING.md
+- **Purpose**: Guide for contributors.
+- **Required Sections**:
+  1. How to contribute.
+  2. Development setup.
+  3. Pull Request guidelines.
+  4. Code of Conduct.
+
+---
+
+## 3. API Documentation
+### 3.1. Swagger/OpenAPI
+- **Auto-Generation**: FastAPI auto-generates OpenAPI docs at `/docs` and `/redoc`.
+- **Enhancements**:
+  - Use tags to group endpoints by domain.
+  - Add descriptions for endpoints, parameters, and responses.
+  - Provide examples for request/response bodies.
+  - Document security schemes (e.g., JWT, API keys).
+
+### 3.2. API Examples
+- **Postman/Newman**: Include a Postman collection or Newman tests.
+- **cURL Examples**: Provide cURL commands for common endpoints.
+
+---
+
+## 4. Architecture Decision Records (ADRs)
+- **Purpose**: Document major architectural decisions.
+- **Format**: Use the MADR template.
+- **Location**: Store ADRs in a `/docs/adr/` directory.
+
+---
+
+## 5. Diagrams
+- **Tools**: Use Mermaid for diagrams in Markdown files.
+- **Types of Diagrams**:
+  1. System Architecture.
+  2. Sequence Diagrams.
+  3. Class Diagrams.
+  4. State Diagrams.
+
+---
+
+## 6. Documentation Tools
+- **Static Site Generators**: Use Docusaurus, MkDocs, or Sphinx for project documentation sites.
+- **Diagrams as Code**: Use Mermaid or PlantUML for diagrams.
+- **API Docs**: Use Swagger UI or Redoc for interactive API documentation.
+
+---
+
+## 7. Maintenance
+- **Keep Docs Updated**: Update documentation alongside code changes.
+- **Review Docs in PRs**: Treat documentation changes like code changes.
+- **Automate Docs**: Use GitHub Actions to auto-generate docs (e.g., OpenAPI docs, coverage reports).

@@ -1,0 +1,32 @@
+
+# Backend - Deployment (Railway) Rules
+*Rules for deploying backend services on Railway*
+
+---
+
+## 1. Environment Variables
+- Store all secrets in Railway’s Variables tab.
+
+---
+
+## 2. Docker
+- Non-Root User: Run containers as a non-root user.
+- Minimal Base Images: Use python:3.11-slim or python:3.11-alpine.
+- Multi-Stage Builds: Reduce image size.
+
+---
+
+## 3. Services
+- Deploy FastAPI, PostgreSQL, and Redis as separate Railway services.
+- Use Railway’s internal networking for service-to-service communication.
+
+---
+
+## 4. Scaling
+- Enable auto-scaling for FastAPI.
+
+---
+
+## 5. Monitoring
+- Use Railway’s Metrics tab to monitor CPU, memory, and requests.
+- Set up alerts for high error rates or unusual traffic.

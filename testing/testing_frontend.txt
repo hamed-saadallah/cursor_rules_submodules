@@ -1,0 +1,31 @@
+
+# Testing - Frontend Rules
+*Rules for testing React applications*
+
+---
+
+## 1. Unit Tests
+- @testing-library/react + jest.
+- Test individual components in isolation.
+
+---
+
+## 2. Integration Tests
+- Test component interactions.
+
+---
+
+## 3. E2E Tests
+- Cypress or Playwright.
+- Test critical user flows.
+
+---
+
+## 4. Mocking
+- msw or jest.mock for API calls.
+
+---
+
+## 5. Test Coverage
+- Target: 80%+ coverage.
+- Tools: jest --coverage.

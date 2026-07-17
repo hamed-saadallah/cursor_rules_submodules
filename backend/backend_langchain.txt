@@ -1,0 +1,28 @@
+
+# Backend - LangChain Rules
+*Rules for LangChain agents and tools*
+
+---
+
+## 1. Agent Design Patterns
+- Single Responsibility: Each agent should have one clear purpose.
+- Tool Usage: Define tools as separate classes/functions.
+- Memory: Use ConversationBufferMemory for chat history.
+- Prompt Templates: Store prompts in /infrastructure/langchain/prompts/ as JSON/YAML.
+
+---
+
+## 2. Chains
+- Use LLMChain for reusable logic.
+
+---
+
+## 3. Error Handling
+- Wrap LLM calls in try-catch blocks.
+- Handle APIError, RateLimitError, and TimeoutError.
+
+---
+
+## 4. Testing
+- Mock LLM responses in tests.
+- Test agent tools in isolation.

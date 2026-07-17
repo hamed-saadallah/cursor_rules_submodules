@@ -1,0 +1,30 @@
+
+# Performance - Frontend Rules
+*Rules for optimizing frontend performance*
+
+---
+
+## 1. Code Splitting
+- React.lazy + Suspense for lazy-loading components.
+
+---
+
+## 2. Bundle Optimization
+- vite or webpack with tree-shaking.
+
+---
+
+## 3. Images
+- Optimization: sharp or squoosh.
+- Lazy Loading: loading="lazy".
+
+---
+
+## 4. CDN
+- Use a CDN for static assets.
+
+---
+
+## 5. React Optimization
+- Memoization: React.memo, useMemo, useCallback.
+- Virtualization: react-window or react-virtualized.

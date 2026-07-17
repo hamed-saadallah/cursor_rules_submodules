@@ -1,0 +1,25 @@
+
+# Frontend - State Management Rules
+*Rules for managing state in React applications*
+
+---
+
+## 1. Local State
+- useState for component-level state.
+
+---
+
+## 2. Global State
+- Zustand (recommended) or Redux Toolkit.
+
+---
+
+## 3. Server State
+- React Query for API data.
+
+---
+
+## 4. Best Practices
+- Minimize global state.
+- Immutable updates.
+- Persist state to localStorage.

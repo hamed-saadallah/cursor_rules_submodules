@@ -1,0 +1,29 @@
+
+# Performance - Redis Rules
+*Rules for optimizing Redis performance*
+
+---
+
+## 1. Memory Usage
+- Monitor Memory: redis-cli info memory.
+- Maxmemory Policy: allkeys-lru or volatile-ttl.
+
+---
+
+## 2. Key Expiry
+- Always set TTL for keys.
+
+---
+
+## 3. Pipelining
+- Use pipelining for batch operations.
+
+---
+
+## 4. Data Structures
+- Strings, Hashes, Sets, Sorted Sets, Lists.
+
+---
+
+## 5. Connection Pooling
+- Use connection pooling for Redis clients.

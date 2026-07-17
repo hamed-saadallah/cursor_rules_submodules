@@ -1,0 +1,35 @@
+
+# Collaboration - AI Agents Rules
+*Rules for collaborating with AI agents*
+
+---
+
+## 1. Agent Roles
+- Code Review Agent: Reviews PRs for style, correctness, and security.
+- Testing Agent: Writes and runs tests for new code.
+- Documentation Agent: Updates docs based on code changes.
+
+---
+
+## 2. Agent Workflows
+- PR Creation: Agent drafts PR description.
+- Code Suggestions: Agent suggests optimizations or fixes.
+
+---
+
+## 3. Rules for Agents
+- Transparency: Always explain reasoning for suggestions.
+- Consistency: Follow the same rules as human developers.
+- Safety: Never push directly to main or dev (use PRs).
+
+---
+
+## 4. Agent Permissions
+- Read-Only Access: Start with read-only access for new agents.
+- Gradual Autonomy: Increase permissions based on performance.
+
+---
+
+## 5. Tools for Agents
+- Cursor IDE: Use Cursor’s agent mode.
+- GitHub Copilot: Use for inline code suggestions.
